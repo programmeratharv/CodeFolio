@@ -1,0 +1,435 @@
+.portfolio-page {
+    min-height: 100vh;
+    padding: 0 8%;
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #172033;
+    transition: 0.3s;
+}
+
+.portfolio-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.portfolio-nav h2 {
+    font-size: 23px;
+}
+
+.portfolio-nav div {
+    display: flex;
+    gap: 25px;
+}
+
+.portfolio-nav a,
+.portfolio-links a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.portfolio-hero {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 750px;
+    padding: 60px 0;
+}
+
+.portfolio-image {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+.portfolio-label {
+    color: #9333ea;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.portfolio-hero h1 {
+    font-size: clamp(40px, 7vw, 65px);
+    margin: 15px 0;
+}
+
+.portfolio-hero h3 {
+    font-size: 23px;
+    color: #9333ea;
+}
+
+.portfolio-bio {
+    max-width: 600px;
+    line-height: 1.8;
+    margin: 20px 0;
+    color: #64748b;
+}
+
+.portfolio-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.portfolio-links a {
+    padding: 11px 18px;
+    background: #9333ea;
+    color: white;
+    border-radius: 8px;
+}
+
+.portfolio-section {
+    padding: 55px 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.portfolio-section > h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.portfolio-skills,
+.portfolio-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.portfolio-skill,
+.portfolio-project {
+    padding: 22px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+}
+
+.portfolio-skill p,
+.portfolio-project p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.portfolio-skill span,
+.portfolio-tech span {
+    display: inline-block;
+    margin-top: 12px;
+    margin-right: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #ede9fe;
+    color: #7e22ce;
+    font-size: 12px;
+}
+
+.portfolio-project img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.portfolio-footer {
+    text-align: center;
+    padding: 35px 0;
+    color: #64748b;
+    border-top: 1px solid #e5e7eb;
+}
+
+.portfolio-page.cyberpunk {
+    background: #09051a;
+    color: #f0abfc;
+}
+
+.cyberpunk .portfolio-nav,
+.cyberpunk .portfolio-section,
+.cyberpunk .portfolio-footer {
+    border-color: #44236d;
+}
+
+.cyberpunk .portfolio-skill,
+.cyberpunk .portfolio-project {
+    background: #170d2b;
+    border-color: #7635a6;
+}
+
+.cyberpunk .portfolio-bio,
+.cyberpunk .portfolio-skill p,
+.cyberpunk .portfolio-project p {
+    color: #c4b5fd;
+}
+
+.cyberpunk .portfolio-links a {
+    background: #d946ef;
+    color: #09051a;
+    box-shadow: 0 0 15px #d946ef;
+}
+
+.portfolio-page.corporate {
+    background: #edf3fa;
+    color: #142d4e;
+}
+
+.corporate .portfolio-label,
+.corporate .portfolio-hero h3 {
+    color: #2563eb;
+}
+
+.corporate .portfolio-links a {
+    background: #1e40af;
+}
+
+.corporate .portfolio-skill,
+.corporate .portfolio-project {
+    background: white;
+    border-color: #cbd5e1;
+}
+
+@media (max-width: 650px) {
+    .portfolio-page {
+        padding: 0 5%;
+    }
+
+    .portfolio-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .portfolio-nav div {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .portfolio-hero {
+        min-height: 350px;
+    }
+
+    .portfolio-section {
+        padding: 35px 0;
+    }
+}
+
+.edit-portfolio-btn {
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.edit-portfolio-btn:hover {
+    background: #7e22ce;
+}
+
+.contact-section > p {
+    color: #64748b;
+    margin-top: -15px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.contact-form {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #172033;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #9333ea;
+    box-shadow: 0 0 8px rgba(147, 51, 234, 0.2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    width: fit-content;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #9333ea;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3 ease;
+}
+
+.contact-form button:hover {
+    background: #7e22ce;
+    transform: translateY(-2px);
+}
+
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.contact-message {
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.cyberpunk .contact-section > p {
+    color: #c4b5fd;
+}
+
+.cyberpunk .contact-form input,
+.cyberpunk .contact-form textarea {
+    background: #170d2b;
+    color: #f0abfc;
+    border-color: #7635a6;
+}
+
+.cyberpunk .contact-form input::placeholder,
+.cyberpunk .contact-form textarea::placeholder{
+    color: #a78bfa;
+}
+
+.cyberpunk .contact-form input:focus,
+.cyberpunk .contact-form textarea:focus {
+    border-color: #d946ef;
+    box-shadow: 0 0 12px #d946ef;
+}
+
+.cyberpunk .contact-form button {
+    background: #d946ef;
+    color: #09051a;
+    box-shadow: 0 0 12px #d946ef;
+}
+
+.corporate .contact-form input:focus,
+.corporate .contact-form textarea:focus{
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+}
+
+.corporate .contact-form button {
+    background: #1e40af;
+}
+
+.corporate .contact-form button:hover {
+    background: #1e3a8a;
+}
+
+.portfolio-page.corporate {
+    background: #f1f5f9;
+    color: #142d4e;
+}
+
+.corporate .portfolio-nav {
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.corporate .portfolio-nav h2 {
+    color: #12345a;
+}
+
+.corporate .portfolio-label {
+    color: #2563eb;
+    letter-spacing: 2px;
+}
+
+.corporate .portfolio-hero h1 {
+    color: #12345a;
+}
+
+.corporate .portfolio-bio {
+    color: #475569;
+}
+
+.corporate .portfolio-links a {
+    background: #1e40af;
+    color: white;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.corporate .portfolio-links a:hover {
+    background: #1e3a8a;
+}
+
+.corporate .portfolio-skill,
+.corporate .portfolio-project {
+    background: #ffffff;
+    border: 1px solid #dbe3ed;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 40, 75, 0.05);
+    transition: 0.3s ease;
+}
+
+.corporate .portfolio-skill:hover,
+.corporate .portfolio-project:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(15, 40, 75, 0.10);
+}
+
+.corporate .portfolio-skill h3,
+.corporate .portfolio-project h3 {
+    color: #12345a;
+}
+
+.corporate .portfolio-skill p,
+.corporate .portfolio-project p {
+    color: #64748b;
+}
+
+.corporate .portfolio-tech span,
+.corporate .portfolio-skill span {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.corporate .portfolio-footer {
+    color: #64748b;
+    border-color: #cbd5e1;
+}
+
+.corporate .contact-form input,
+.corporate .contact-form textarea {
+    background: #ffffff;
+    color: #142d4e;
+    border: 1px solid #cbd5e1;
+}
+
+.coporate .contact-form button {
+    background: #1e40af;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.corporate .contact-form button:hover {
+    background: #1e3a8a;
+}

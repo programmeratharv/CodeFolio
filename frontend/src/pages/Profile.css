@@ -1,0 +1,213 @@
+.profile-page
+{
+    min-height: 100vh;
+    padding: 40px;
+    background: #09090f;
+    color: #fff;
+    font-family: 'Inter' , sans-serif;
+}
+
+.profile-header
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.profile-header h1
+{
+    font-size: 28px;
+    margin-bottom: 9px
+}
+
+.profile-header p 
+{
+    color: #9999aa;
+    font-size: 13px;
+}
+
+.profile-back 
+{
+    padding: 11px 18px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+} 
+
+.profile-form 
+{
+    max-width: 850;
+}
+
+.profile-section 
+{
+    background: #12121c;
+    border: 1px solid #ffffff15;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25;
+}
+
+.profile_section > p 
+{
+    color: #9999aa;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.profile_section label 
+{
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 0 9px;
+}
+
+.profile_section input,
+.profile-section textarea 
+{
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #ffffff20;
+    background: #09090f;
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.profile-section input:focus,
+.profile-section textarea:focus 
+{
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px #9333ea20;
+}
+
+.profile-section input::placeholder,
+.profile-section textarea::placeholder 
+{
+    color: #77778a;
+}
+
+.profile-section textarea 
+{
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.profile-image-preview 
+{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #9333ea25;
+    border: 2px solid #9333ea;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-size: 40px;
+    margin: 20px 0;
+}
+
+.profile-image-preview img 
+{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-save-area 
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 40px;
+}
+
+.success-message 
+{
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.save-profile-btn 
+{
+    padding: 14px 25px;
+    background: linear-gradient(135deg, #a855f7, #7e22ce);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.save-profile-btn:hover,
+.profile-back:hover 
+{
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px)
+{
+    .profile-page 
+    {
+        padding: 20px 14px
+    }
+
+    .profile-section 
+    {
+        padding: 20px;
+    }
+
+    .profile-header h1 
+    {
+        font-size: 23px;
+    }
+}
+
+.profile-section label 
+{
+    display: block !important;
+    margin: 22px 0 10px !important;
+    color: #e5e5e5;
+}
+
+.profile-section input,
+.profile-section textarea 
+{
+    display: block !important;
+    width: 100% !important;
+    min-height: 48px;
+    background: #09090f !important;
+    color: #ffffff !important;
+    border: 1px solid #333344 !important;
+    border-radius: 9px;
+    padding: 14px !important;
+}
+
+.project-section textarea 
+{
+    min-height: 130px;
+}
+
+.profile-section input:focus,
+.profile-section textarea:focus 
+{
+    border-color: #a855f7 !important;
+    outline: none;
+}
+
+.profile-section input::placeholder,
+.profile-section textarea::placeholder 
+{
+    color: #85859a !important;
+}
+
