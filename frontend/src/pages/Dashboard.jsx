@@ -33,6 +33,39 @@ function Dashboard() {
     const [projectCount, setProjectCount] = useState(0)
     const [skillCount, setSkillCount] = useState(0)
 
+    const [customDomain, setCustomDomain] = useState(
+        localStorage.getItem('codefolioCustomDomain') || '' 
+    )
+
+    const [domainStatus, setDomainStatus] = useState(
+        localStorage.getItem('codefolioDomainStatus') || 'Not Connected'
+    )
+     
+    const handleDomainSave = () => {
+        if(!customDomain.trim()) {
+            setDomainStatus('Not Connected')
+            localStorage.removeItem('codefolioCustomDomain')
+            localStorage.removeItem('codefolioDomainStatus')
+            return 
+        }
+
+        const formattedDomain = customDomain 
+        .trim()
+        .toLowerCase()
+
+        setCustomDomain(formattedDomain)
+        setDomainStatus('Pending Verification')
+
+        localStorage.setItem(
+            'codefolioCustomDomain',
+            formattedDomain
+        )
+
+        localStorage.setItem(
+            'codefolioDomainStatus',
+            'Pending Verification' 
+        )
+    }
     useEffect(() => {
         const loadDashboardData = async () => {
             try{
@@ -100,6 +133,45 @@ function Dashboard() {
             />
         )
     }
+
+    if (activeTab == 'Settings') {
+        return (
+            <div className="dashboard-main">
+                <header classname="dashboard-hearder">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Manage your Portfolio settings</p>
+                    </div>
+
+                    <button 
+                    onClick={() => setActiveTab('Overview')}
+                    className="project-back"
+                    >
+                        ← Back 
+                    </button>
+                </header>
+
+                <section className="content-card">
+                    <h3>Custom Domain</h3>
+                    <p>Connect your own domain to your portfolio.</p>
+
+                    <input 
+                    type="text"
+                    placeholder="www.example.com"
+                    value={customDomain}
+                    onChange={(e) => setCustomDomain(e.target.value)}
+                    />
+
+                    <button onClick={handleDomainSave}>
+                        Save Domain 
+                    </button>
+                    
+                    <p>Domain Status: {domainStatus}</p>
+                </section>
+            </div>
+        )
+    }
+
     const menuItems = [
         'Overview',
         'My Profile',
