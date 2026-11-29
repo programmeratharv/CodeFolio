@@ -1,21 +1,22 @@
 # CodeFolio 🚀
 
-**CodeFolio** is a full-stack developer portfolio builder that allows developers to create, customize, and showcase their professional portfolios.
+**CodeFolio** is a full-stack developer portfolio builder that allows developers to create, customize, and showcase their professional portfolios through personalized public URLs.
 
 ## ✨ Features
 
 - **User Authentication:** Secure registration and login using JWT.
-- **Profile Management:** Add and update personal information, bio, social links, and resume.
+- **Profile Management:** Add and update personal information, bio, social links, and resume details.
 - **Project Management:** Add, edit, and delete projects with technology stacks and links.
 - **Skills Management:** Organize and showcase technical skills.
 - **Multiple Templates:** Choose from Minimalist, Cyberpunk, and Corporate designs.
-- **Live Portfolio Preview:** View your portfolio using a public username-based URL.
-- **Contact Form:** Allow visitors to contact portfolio owners through email.
+- **Public Portfolio:** Share your portfolio using a unique username-based URL.
+- **Live Portfolio Preview:** Preview your portfolio with your selected template.
+- **Contact Form:** Receive visitor messages directly through email using Resend.
 - **SEO Support:** Dynamic page titles and meta descriptions.
 
 ## 🛠️ Tech Stack
 
-**Frontend**
+### Frontend
 - React.js
 - Vite
 - React Router
@@ -24,13 +25,13 @@
 - React Helmet Async
 - CSS
 
-**Backend**
+### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 - JWT Authentication
-- Nodemailer
+- Resend Email API
 
 ## 📁 Project Structure
 
@@ -56,7 +57,7 @@ CodeFolio/
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/programmeratharv/CodeFolio.git
@@ -76,9 +77,11 @@ Create a `.env` file inside the backend folder:
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-EMAIL_USER=your_email_address
-EMAIL_PASS=your_email_app_password
+EMAIL_USER=your_recipient_email
+RESEND_API_KEY=your_resend_api_key
 ```
+
+**Important:** Keep your API keys, database credentials, and other environment variables private. Never upload your `.env` file to GitHub.
 
 Start the backend:
 
@@ -108,15 +111,22 @@ Open the local frontend URL provided by Vite in your browser.
 
 - Password hashing.
 - JWT-based authentication.
-- Protected portfolio update and delete routes.
+- Protected portfolio routes.
 - Environment variables for sensitive credentials.
 - Git ignore rules for environment files and dependencies.
+
+## 📧 Email Integration
+
+CodeFolio uses the **Resend API** to deliver messages submitted through portfolio contact forms.
+
+Visitors can send messages without directly seeing the portfolio owner's email address. Replies can be directed to the visitor using the configured reply-to address.
 
 ## 👨‍💻 Author
 
 **Atharv Srivastava**
 
-GitHub: [@programmeratharv](https://github.com/programmeratharv)
+- GitHub: [@programmeratharv](https://github.com/programmeratharv)
+- Repository: [CodeFolio](https://github.com/programmeratharv/CodeFolio)
 
 ---
 
