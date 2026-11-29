@@ -31,7 +31,7 @@ app.use((req, res) => {
     })
 })
 
-console.log('MONGO_URI loaded:', Boolean(process.env.Mongo_URI))
+console.log('MONGO_URI loaded:', Boolean(process.env.MONGO_URI))
 console.log('MONGO_URI length:', process.env.MONGO_URI?.length || 0)
 
 mongoose.connect(process.env.MONGO_URI)
