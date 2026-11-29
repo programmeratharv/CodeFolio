@@ -31,6 +31,8 @@ app.use((req, res) => {
     })
 })
 
+console.log('MONGO_URI loaded:', Boolean(process.env.Mongo_URI))
+
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
     console.log('MongoDB COnnected Successfully!')
