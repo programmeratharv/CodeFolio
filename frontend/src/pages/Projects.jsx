@@ -22,6 +22,7 @@ function Projects({ onBack }) {
 
     const [message, setMessage] = useState('')
     const [isSaving, setIsSaving] = useState(false)
+    const [editingProjectId, setEditingProjectId] = useState(null)
 
   const getAuthConfig = () => {
     const token = localStorage.getItem('codefolioToken')
@@ -72,7 +73,21 @@ function Projects({ onBack }) {
     }, [])
 
 
-   
+    const handleEdit = (project) => {
+        setEditingProjectId(project._id || project.id)
+
+        reset({
+            title: project.title || '',
+            description: project.description || '',
+            techStack: Array.isArray(project.techStack)
+                        ? project.techStack.join(', ')
+                        : project.techStack || '',
+                        github: project.github || '',
+                        live: project.live || '',
+                        screenshot: project.screenshot || ''
+        })
+        setMessage('')
+    }
 
     const handleSubmit = async (formData) => {
         
@@ -86,7 +101,15 @@ function Projects({ onBack }) {
                 .filter(Boolean)
         }
 
-        const updatedProjects = [...projects, newProject]
+        const updatedProjects = editingProjectId 
+        ? projects.map(project => 
+            String(project._id || project.id) == String(editingProjectId)
+            ? { ...project, ...newProject }
+            : project 
+        ) 
+        : [...projects, newProject]
+
+        
 
         try {
             setIsSaving(true)
@@ -122,6 +145,7 @@ function Projects({ onBack }) {
             live: '',
             screenshot: ''
         })
+        setEditingProjectId(null)
 
         setMessage('Project saved to MongoDB successfully!')
     } catch (error){
@@ -262,11 +286,37 @@ function Projects({ onBack }) {
                     disabled={isSaving}
                     >
 
-                      {isSaving ? 'Saving...' : '+ Add Project'}
+                      {isSaving 
+                      ? 'Saving...' 
+                      : editingProjectId 
+                      ? 'Save Changes'
+                      : '+ Add Project'}
+
                     </button>
                     
                     {message && (
                         <p className="project-success">{message}</p>
+                    )}
+
+                    {editingProjectId &&(
+                        <button 
+                        type="button"
+                        className="cancel-edit-btn"
+                        onClick={() => {
+                            setEditingProjectId(null)
+                            reset({
+                                title: '',
+                                description: '',
+                                techStack: '',
+                                github: '',
+                                live: '',
+                                screenshot: ''
+                            })
+                            setMessage('')
+                        }}
+                        >
+                            Cancel Editing 
+                        </button>
                     )}
 
                 </form>
@@ -327,7 +377,14 @@ function Projects({ onBack }) {
                                     )}
                                 </div>
 
-                                <button
+                               <button 
+                                      className="edit-project-btn"
+                                      onClick={() => handleEdit(project)}
+                                      >
+                                        Edit Project 
+                                        </button> 
+                               
+                               <button 
                                 className="delete-project-btn"
                                 onClick={() => deleteProject(
                                     project._id || project.id

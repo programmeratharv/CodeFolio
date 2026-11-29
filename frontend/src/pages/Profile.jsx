@@ -10,8 +10,10 @@ function Profile({ onBack })
         register,
         handleSubmit: handleFormSubmit,
         reset,
+        watch,
         formState: { errors }
     } = useForm()
+    const profileImage = watch('image')
 
 
     const [profile, setProfile] = useState(() => {
@@ -136,9 +138,9 @@ function Profile({ onBack })
                     <p>Tell the wolrd about yourself.</p>
 
                     <div className="profile-image-preview">
-                        {profile.image ? (
+                        {profileImage ? (
                             <img
-                            src={profile.image}
+                            src={profileImage}
                             alt="profile preview"
                             />
                         ) : (
@@ -170,7 +172,7 @@ function Profile({ onBack })
                     />
 
                     {errors.title && (
-                        <p classname="form-error">{errors.title.message}</p>
+                        <p className="form-error">{errors.title.message}</p>
                     )}
 
                     <label>Profile Image URL</label>
