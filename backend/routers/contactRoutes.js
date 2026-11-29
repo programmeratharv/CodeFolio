@@ -16,7 +16,7 @@ router.post('/', async (req, res) => {
         }
 
         const { data, error } = await resend.emails.send({
-            form: 'CodeFolio <onboarding@resend.dev>',
+            from: 'CodeFolio <onboarding@resend.dev>',
             to: process.env.EMAIL_USER,
             replyTo: email,
             subject: subject || `New message from ${name}`,
