@@ -13,6 +13,19 @@
 - **Live Portfolio Preview:** Preview your portfolio with your selected template.
 - **Contact Form:** Receive visitor messages directly through email using Resend.
 - **SEO Support:** Dynamic page titles and meta descriptions.
+- **Pro Badge Logic:** Displays Pro Member and Free Account status based on user subscription status.
+- **Custom Domain Simulation:** Allows users to save a custom domain with pending verification status.
+- **Demo Showcase Profiles:** Includes three public portfolio examples with different templates.
+
+## 🌐 Live Demo Profiles
+
+Explore the different portfolio templates:
+
+| Name | Role | Template | Live Demo |
+|---|---|---|---|
+| Alex Morgan | Frontend Developer | Minimalist | [View Portfolio](https://code-folio-neon.vercel.app/demo1) |
+| Jordan Lee | Full Stack Developer | Cyberpunk | [View Portfolio](https://code-folio-neon.vercel.app/demo2) |
+| Sophia Williams | Software Engineer | Corporate | [View Portfolio](https://code-folio-neon.vercel.app/demo3) |
 
 ## 🛠️ Tech Stack
 
