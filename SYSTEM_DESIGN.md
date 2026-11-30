@@ -79,6 +79,11 @@ Important information includes:
 - Portfolio reference
 
 Passwords are hashed before being stored in the database.
+**Additional Field**
+
+- `isPro`: Boolean field used to determine whether the account has Pro Member status. Its default value is `false`.
+
+The login API returns the user's Pro status to the frontend, which uses this value to display either the Pro Member badge or Free Account label.
 
 ### 4.2 Portfolio Model
 
@@ -108,6 +113,9 @@ It includes:
 - Selected portfolio template ID
 
 The portfolio information is associated with the corresponding user account.
+**Custom Domain Simulation**
+
+The application provides a simulated custom domain settings feature. Users can save a custom domain name, and its status is stored locally as "Pending Verification". This is a demonstration feature and does not perform actual DNS or CNAME verification.
 
 ## 5. Authentication and Authorization
 
@@ -265,7 +273,27 @@ The deployed frontend communicates with the backend through its configured API b
 
 MongoDB Atlas stores application data independently of the frontend and backend deployment environments.
 
-## 13. Conclusion
+## 13. Demo Showcase Profiles
+
+CodeFolio includes three pre-created showcase portfolios to demonstrate the functionality of its dynamic template system.
+
+Each demo profile is stored in MongoDB and can be accessed publicly without requiring authentication.
+
+| Username | Developer | Template |
+|---|---|---|
+| demo1 | Alex Morgan | Minimalist |
+| demo2 | Jordan Lee | Cyberpunk |
+| demo3 | Sophia Williams | Corporate |
+
+### Live Demo URLs
+
+- https://code-folio-neon.vercel.app/demo1
+- https://code-folio-neon.vercel.app/demo2
+- https://code-folio-neon.vercel.app/demo3
+
+These profiles demonstrate how the same portfolio application can display different profile information, projects, skills, and visual layouts using the selected template.
+
+## 14. Conclusion
 
 CodeFolio provides a centralized platform for developers to build and showcase professional portfolios.
 
