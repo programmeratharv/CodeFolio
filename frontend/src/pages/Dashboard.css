@@ -402,3 +402,15 @@
     background: #ef4444;
     color: white;
 }
+
+.pro-badge {
+    display: inline-block;
+    color: #f5c542;
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}

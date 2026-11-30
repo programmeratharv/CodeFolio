@@ -221,7 +221,11 @@ function Dashboard() {
 
                     <div>
                         <h4>{displayName.toUpperCase()}</h4>
-                        <p>Free Acount</p>
+                        {currentUser.isPro ? (
+                            <p className="pro-badge">✦ Pro Member</p>
+                        ) : (
+                            <p>Free Account</p>
+                        )}
                     </div>
                 </div>
 

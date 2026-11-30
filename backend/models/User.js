@@ -25,7 +25,13 @@ const userSchema = new mongoose.Schema({
     portfolio: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Portfolio'
+    },
+
+    isPro: {
+        type: Boolean,
+        default: false 
     }
+    
 }, {
     timestamps: true
 })
